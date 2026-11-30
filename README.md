@@ -1,5 +1,7 @@
 # Albatross 관리 서버
 
+> 신규 설치와 개발은 [통합 저장소 `albatross-mgmt`](https://github.com/Albatross-1/albatross-mgmt)에서 진행합니다. 이 저장소에서는 통합 이전 소스와 릴리스를 확인할 수 있습니다.
+
 Albatross는 VMware에 설치하는 관리 서버입니다. 팀원은 각자 VM에 같은 구성을 설치하고, 한 관리 웹에서 자신의 AWS 계정을 연결해 인프라를 구성하고 운영 현황을 확인합니다.
 
 ## 팀원 설치
