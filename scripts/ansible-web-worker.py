@@ -740,6 +740,7 @@ def main():
         signal.signal(signal.SIGINT, stop)
         with ThreadPoolExecutor(max_workers=len(worker.stacks)) as pool:
             jobs = {}
+            observing = set()
             next_observation = dict.fromkeys(worker.stacks, 0)
             while not stopped:
                 for name, stack in worker.stacks.items():
@@ -749,12 +750,15 @@ def main():
                     if job:
                         job.result()
                         jobs.pop(name)
+                        if name in observing:
+                            observing.remove(name)
+                            next_observation[name] = time.monotonic() + 30
                     if run := worker.workspace.claim_deployment(name):
                         jobs[name] = pool.submit(worker.deploy, run)
                         next_observation[name] = 0
                     elif time.monotonic() >= next_observation[name]:
                         jobs[name] = pool.submit(worker.observe, stack)
-                        next_observation[name] = time.monotonic() + 30
+                        observing.add(name)
                 time.sleep(0.4)
 
 

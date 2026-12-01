@@ -70,6 +70,8 @@ ansible-playbook -K ansible/install.yml
 
 인증 오류가 표시되면 관리 웹의 **AWS 로그인**으로 다시 연결합니다. 예전 CLI 설치를 사용 중이라면 VM에서 `aws sts get-caller-identity --profile albatross`로 세션을 확인하고, [AWS 프로필 연결 절차](TEAM-VMWARE.md#운영-이미지-선택과-배포)에 따라 관리 API에 다시 반영합니다. CLI 프로필에서 임시 자격 증명을 파일로 복사해 쓰는 구성에서는 CLI 로그인이 계속 유효해도 관리 API가 쓰는 복사본은 먼저 만료될 수 있습니다. AWS 로그인 캐시, 자격 증명 파일, VM별 설정은 로컬에 보관합니다.
 
+개인 VM의 기존 CLI 설치에서 자동 갱신이 필요하면 로컬 타이머로 AWS CLI 프로필에서 만료 시각을 포함한 임시 자격 증명을 주기적으로 받아 두고, 관리 API와 Prometheus가 `credential_process`로 읽도록 구성할 수 있습니다. 이 방식은 개인 VM의 보완 설정입니다. 새 팀 설치에서는 관리 웹의 **AWS 로그인** 절차를 따릅니다. CLI 로그인 세션 자체가 만료되면 자동 갱신도 멈추므로 다시 로그인해야 합니다. [AWS 자격 증명 프로세스](https://docs.aws.amazon.com/sdkref/latest/guide/feature-process-credentials.html)
+
 인벤토리 조회는 성공하지만 비어 있다면 연결한 AWS 계정과 리전, VPC의 `Project` 태그가 선택한 스택과 일치하는지 확인합니다. 이전 Compose 구성에서는 `AWS_REGION`과 `MGMT_AWS_PROJECT`도 확인합니다.
 
 ### 터미널에서 만든 Terraform 스택을 연결합니다
